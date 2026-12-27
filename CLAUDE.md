@@ -14,7 +14,7 @@ framework, or any external asset (CDN script, webfont, remote image); the offlin
 single-file property is the point.
 
 ```
-index.html        the entire application (~3.9k lines)
+index.html        the entire application (~3.8k lines)
 docs/MANUAL.txt   plain-text manual, mirrors the MANUAL_TEXT constant in index.html
 README.md         user-facing documentation
 ```
@@ -25,14 +25,14 @@ Rough layout of the file:
 
 | Lines (approx.) | Contents |
 | --- | --- |
-| `<head>` … ~715 | CSS. Custom properties are `--pf-*`; component classes are `pf-*`. |
-| ~716–1150 | Markup: header, sidebar sections, preview panels, help panel, footer. |
-| ~1155–1525 | `MANUAL_TEXT` — the embedded manual template literal. |
-| ~1525–1560 | App state and element refs. |
-| ~1560–1940 | UI wiring: file loading, sliders, quick sliders, tabs, zoom, theme. |
-| ~1940–2550 | Tracing: grayscale, contrast, blur, Sobel, edge chains, halftone modes, hatch, spiral, Douglas-Peucker simplify, nearest-neighbour path ordering, SVG sampling. |
-| ~2550–3300 | Paper-space transform, vector preview, draw simulation. |
-| ~3300–3600 | G-code generation and exports. |
+| `<head>` … ~521 | Theme bootstrap script and CSS. Design tokens are `--pf-*` on `:root`, dark values under `[data-theme="dark"]`; component classes are `pf-*`. |
+| ~523–855 | Markup: header and tabs, settings sidebar, plate, G-code checklist, dock, footer. |
+| ~860–1230 | `MANUAL_TEXT` — the embedded manual template literal. |
+| ~1235–1700 | App state, status and toast helpers, file loading, sliders, tabs, zoom, theme. |
+| ~1700–2650 | Tracing: grayscale, contrast, blur, Sobel, edge chains, halftone modes, hatch, spiral, Douglas-Peucker simplify, nearest-neighbour path ordering, SVG sampling, live preview. |
+| ~2650–2950 | Paper-space transform, rulers and plate drawing, preview. |
+| ~2950–3390 | Stats, G-code generation and exports. |
+| ~3390–3770 | Simulation, placement, dragging. |
 
 Line numbers drift — grep for the `// ---------------- section ----------------`
 banners rather than trusting them.
@@ -104,10 +104,3 @@ document in two places, and the in-app "Download manual" button serves the const
 - Safety wording in the README, the manual and the app footer is deliberate. Do not
   soften the A1-only warning, the setup-hold/boundary-check instruction, or the
   liability disclaimer.
-
-## Known drift
-
-The in-app help panel (around line 1022) still refers to a pen-swap prompt on
-multi-colour plots and suggests fitting the pen before homing. Both contradict the
-current single-colour, fit-the-pen-during-the-hold workflow described everywhere else.
-Worth fixing next time that panel is touched.

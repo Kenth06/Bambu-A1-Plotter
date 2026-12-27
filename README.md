@@ -33,10 +33,10 @@ across the bed, or damage the printer, the pen mount, or the build surface.
 
 1. Download or clone this repository.
 2. Open `index.html` in any modern browser (Chrome, Firefox, Safari, Edge).
-3. Drop in an image (JPG / PNG / WEBP) or an SVG.
+3. Drop in an image (JPG / PNG / WEBP) or an SVG. It is traced straight away.
 4. Set your **Pen Y Offset** and **Pen Down Z** (see *First-time setup* below).
-5. Check the result in **Vector preview** and **Draw simulation**.
-6. Open the **G-code** tab and click **Download**.
+5. Check the result in **Preview** and **Simulation**.
+6. Open the **G-code** tab, go through the checklist, and click **Download .gcode**.
 7. Send the `.gcode` file to the A1 with Bambu Studio, and follow the on-machine
    sequence in *How a plot runs*.
 
@@ -49,8 +49,9 @@ across the bed, or damage the printer, the pen mount, or the build surface.
   (auto-contrast) and invert for light-on-dark sources.
 - Full machine control: bed size, placement (centered / anchored / custom), margins,
   pen-down Z, pen-up safe Z, setup hold time and pen Y offset.
-- **Vector preview** — true-to-scale view of the plate with the artwork in position.
-- **Draw simulation** — animated stroke-order playback with scrub bar and speed
+- **Preview** — true-to-scale view of the plate, with millimetre rulers and the artwork
+  in position. Drag the artwork to move it.
+- **Simulation** — animated stroke-order playback with scrub bar and speed
   control.
 - **G-code output** with download and copy, plus SVG export of the traced vector.
 - Runs fully client-side. No network requests, no telemetry.
@@ -125,13 +126,14 @@ there is no colour-swap stage: once plotting starts it runs straight through.
 
 ## Interface reference
 
-One page: a settings sidebar on the left, preview and output on the right. Every
-sidebar section starts collapsed — click a section title to open it.
+One page: a settings sidebar on the left, the plate on the right. Click a section
+title to open or close it. The rulers are in millimetres, zero at the front-left.
 
-### Source
-Drop an image (JPG / PNG / WEBP) or an SVG, or click to browse. Images can be rotated
-90° either way before tracing. SVG paths are sampled directly and plotted as a single
-colour. *Remove image* clears the source.
+### Artwork
+Drop an image (JPG / PNG / WEBP) or an SVG anywhere on the page, or click *Choose
+file*. It is traced on load and again whenever a setting changes. Images can be rotated
+90° either way. SVG paths are sampled directly and plotted as a single colour. Drop or
+choose another file to replace it.
 
 ### Trace
 Converts a raster image into plotted linework.
@@ -140,26 +142,27 @@ Converts a raster image into plotted linework.
 - **Halftone** — converts tone into a grain or dot pattern.
 - **Lo-fi** — traces at reduced resolution for a chunky, stepped look.
 
-Each mode exposes its own sliders, mirrored as a two-slider quick strip under the
-vector preview for fast tweaking without opening the sidebar. Brightness, Contrast
-and Light Image Boost (auto-contrast) adjust the source before tracing; Invert is for
-light-on-dark sources.
+Each mode has its own sliders. The plate shows a rough preview while you drag one and
+the full-quality trace when you let go. Brightness, Contrast and Boost pale images
+(auto-contrast) adjust the source before tracing; Invert is for light-on-dark sources
+in Halftone mode.
 
 ### Bed & Placement
-Bed size, how the artwork is placed on it (Centered, Anchored to a corner, or
-Custom), margins, and the Pen Y Offset.
+Output scale, how the artwork is placed on the bed (Centred, Anchored to a corner, or
+Custom), the Pen Y Offset, margin and bed size.
 
 ### Pen (Z-lift)
-Pen Down Z, Pen Up (safe) Z, and the setup / swap hold time.
+Pen Down Z, Pen Up (safe) Z, the setup / swap hold time, and the feed rates.
 
-### Preview tabs
-- **Vector preview** — fixed, true-to-scale view of the plate with the artwork at its
+### Tabs
+- **Preview** — fixed, true-to-scale view of the plate with the artwork at its
   real position.
-- **Draw simulation** — the same view animated in stroke order, with play/pause, a
-  scrub bar and a speed slider.
-- **G-code** — the generated file, with Download and Copy.
+- **Simulation** — the same view animated in stroke order, with play/pause, a progress
+  bar and a speed slider. It also marks where the pen waits during the setup hold.
+- **G-code** — a pre-plot checklist and the generated file, with Download and Copy.
 
-Both preview tabs have zoom controls (−, percentage, +, Reset) above the panel. If
+Preview and Simulation have zoom controls (−, percentage, +) at the bottom right;
+click the percentage to fit the plate to the window. If
 the zoomed view is larger than the window, scroll to reach the rest of it.
 
 ## Thicker paper, card and other surfaces
@@ -258,10 +261,10 @@ Confirm the nozzle is set to 0.4 mm in both the printer's own settings and the
 currently active Bambu Studio profile.
 
 **A sidebar section shows no controls.**
-Sections start collapsed. Click the section title to open it.
+Click the section title to open it.
 
 **The preview or simulation is too small to work with.**
-Use the −, + and Reset buttons above the panel to zoom.
+Use the − and + buttons at the bottom right to zoom.
 
 ## Repository layout
 
